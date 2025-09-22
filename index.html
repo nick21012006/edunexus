@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unlock Premium Content ✨</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+  
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+</head>
+<body class="bg-gradient-to-br from-gray-900 to-blue-950 flex items-center justify-center min-h-screen overflow-hidden text-gray-100">
+
+  <canvas id="confetti-canvas" class="absolute top-0 left-0 w-full h-full pointer-events-none"></canvas>
+
+  <div id="content-box" class="bg-gray-800 border border-blue-700 max-w-md mx-auto p-8 rounded-2xl shadow-2xl text-center space-y-6 transform scale-0 opacity-0 relative overflow-hidden">
+    
+    <div class="absolute inset-x-0 -top-10 h-20 bg-gradient-to-r from-blue-600 to-purple-600 blur-xl opacity-30 animate-pulse"></div>
+    
+    <h2 class="text-4xl font-extrabold text-blue-400 mb-4 tracking-wide">🌟 Premium Access</h2>
+    
+    
+    <div class="bg-gray-900 border border-blue-600 p-4 rounded-xl shadow-inner mb-6">
+        <p class="text-gray-300 text-lg mb-4">Exclusive Content Preview</p>
+        <div class="w-full h-48 bg-gray-700 rounded-lg overflow-hidden border-2 border-blue-500 flex items-center justify-center animate-pulse-slow">
+            
+            <img src="https://via.placeholder.com/400x250/0f2a4a/a1c4fd?text=Premium+Thumbnail" alt="Content Thumbnail" class="w-full h-full object-cover">
+        </div>
+        <p class="text-sm text-gray-500 mt-2">Unlock to view full content.</p>
+    </div>
+
+    <p class="text-gray-300 text-lg">Step 1: Verify your access below.</p>
+    
+    <a href="https://aiskillshouse.com/student/qr-mediator.html?uid=1312&promptId=13" target="_blank" id="mainLink" 
+       class="inline-block py-4 px-10 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-bold text-xl rounded-full shadow-lg 
+              hover:from-blue-700 hover:to-purple-700 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-75 
+              transition-all duration-300 transform hover:scale-105 active:scale-95 ease-in-out">
+      🔑 Unlock Content
+    </a>
+    
+    <div id="premium" class="hidden mt-8 p-6 bg-gradient-to-r from-green-800 to-blue-800 border border-green-600 rounded-xl shadow-lg animate-pulse-once">
+      <p class="text-green-300 font-semibold text-xl mb-4">✅ Access Granted!</p>
+      <a href="https://drive.google.com/drive/folders/1O-kpvvUyV9Y3BqgExlLq2gnWlnKmlArh" target="_blank" 
+         class="inline-block text-white font-bold text-lg hover:underline transition-transform transform hover:scale-105 
+                bg-blue-600 py-3 px-6 rounded-lg shadow-md hover:bg-blue-700">
+         🚀 Go to Premium Content
+      </a>
+    </div>
+  </div>
+
+  <script>
+    // --- Get DOM Elements ---
+    const mainLink = document.getElementById("mainLink");
+    const premiumBox = document.getElementById("premium");
+    const contentBox = document.getElementById("content-box");
+    const confettiCanvas = document.getElementById('confetti-canvas');
+
+    // --- Create a confetti instance ---
+    const fireConfetti = confetti.create(confettiCanvas, {
+      resize: true,
+      useWorker: true
+    });
+
+    // --- Page Load Animation (anime.js) ---
+    // Animates the main box when the page first loads.
+    window.onload = () => {
+      anime({
+        targets: contentBox,
+        scale: [0.9, 1],
+        opacity: [0, 1],
+        duration: 1000,
+        easing: 'easeOutQuad',
+        delay: 200 // Slight delay for the background to load
+      });
+    };
+
+    // --- Click Event Listener ---
+    mainLink.addEventListener("click", () => {
+      // Disable the link to prevent multiple clicks
+      mainLink.style.pointerEvents = 'none';
+      mainLink.classList.add('opacity-70', 'cursor-not-allowed');
+
+      setTimeout(() => {
+        // Remove the 'hidden' class to make the element visible
+        premiumBox.classList.remove("hidden");
+
+        // Reveal Animation (anime.js)
+        anime({
+          targets: premiumBox,
+          translateY: [-30, 0],
+          opacity: [0, 1],
+          scale: [0.95, 1],
+          duration: 700,
+          easing: 'easeOutElastic(1, .8)', // More dynamic reveal
+          complete: () => {
+            // Re-enable the link if needed, or keep it disabled as content is shown
+            // mainLink.style.pointerEvents = 'auto'; 
+            // mainLink.classList.remove('opacity-70', 'cursor-not-allowed');
+          }
+        });
+
+        // Fire Confetti! (canvas.js) with blue/silver theme
+        fireConfetti({
+          particleCount: 180,
+          spread: 120,
+          origin: { y: 0.6 },
+          colors: ['#0A2E8B', '#1E40AF', '#FFFFFF', '#BFDBFE'] // Dark blue, Medium blue, White, Light Blue
+        });
+
+      }, 1200); // Slightly longer delay for the premium feel
+    });
+  </script>
+</body>
+</html>
